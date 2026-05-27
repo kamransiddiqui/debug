@@ -36,5 +36,18 @@ describe('debug node', () => {
 			assert.deepStrictEqual(util.formatWithOptions.getCall(0).args[0], options);
 			stdErrWriteStub.restore();
 		});
+
+		it('does not let unused format specifiers consume the appended diff', () => {
+			debug.enable('*');
+			Object.assign(debug.inspectOpts, {hideDate: true, colors: true});
+			const stdErrWriteStub = sinon.stub(process.stderr, 'write');
+			const log = debug('unused specifier');
+			log('%s');
+			const output = stdErrWriteStub.getCall(0).args[0];
+			stdErrWriteStub.restore();
+			// The unused %s must remain in the output and not be replaced by
+			// the appended diff timestamp (e.g. "+0ms").
+			assert(/%s/.test(output), `expected literal %s in output, got: ${output}`);
+		});
 	});
 });
