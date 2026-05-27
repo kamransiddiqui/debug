@@ -54,7 +54,7 @@
   "main": "./src/index.js",
   "browser": "./src/browser.js",
   "engines": {
-    "node": ">=6.0"
+    "node": ">=20"
   },
   "xo": {
     "rules": {
