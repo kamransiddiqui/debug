@@ -102,6 +102,11 @@ function setup(env) {
 					// Now we need to remove `args[index]` since it's inlined in the `format`
 					args.splice(index, 1);
 					index--;
+				} else if (index >= args.length) {
+					// Escape the format specifier so it isn't consumed by the
+					// underlying log function (e.g. util.format) and accidentally
+					// captures arguments injected later (such as the timestamp/diff).
+					return '%' + match;
 				}
 				return match;
 			});
