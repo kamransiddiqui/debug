@@ -376,6 +376,21 @@ worker.stderr.pipe(process.stderr, { end: false });
 ```
 
 
+## Troubleshooting
+
+### `DEBUG=*` shows nothing in production
+
+Ensure `process.env.DEBUG` is set in the runtime, not just at build time. Bundlers often inline env vars at build.
+
+### Colors are not showing
+
+Some terminals disable color by default. Set `DEBUG_COLORS=1` to force them on.
+
+### `.extend()` is not a function
+
+You're likely on an old version of `debug` (<3.x). Upgrade to the latest `debug` to get `.extend()`.
+
+
 ## Authors
 
  - TJ Holowaychuk
